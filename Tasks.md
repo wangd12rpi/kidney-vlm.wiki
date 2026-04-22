@@ -109,6 +109,10 @@ OUTPUT CONSTRAINTS
 - Keep the tone clinically precise and cautious.
 - Target length: 350 to 500 words.
 - Every sentence should add new information and avoid redundancy.
+```
+
+#### Prompt to generate detailed captions (copied from the email)
+```
 
 ONCOVLM MULTIMODAL CAPTION PROMPT
 
