@@ -28,7 +28,7 @@
 | O3 | all available  | 
 | O4 | all available   | 
 
-#### Prompt to generate detailed captions (copied from the email)
+#### Prompt to generate detailed captions (No Radiology Data)
 ```
 ONCOVLM MULTIMODAL CAPTION PROMPT
 
@@ -111,7 +111,7 @@ OUTPUT CONSTRAINTS
 - Every sentence should add new information and avoid redundancy.
 ```
 
-#### Prompt to generate detailed captions (copied from the email)
+#### Prompt to generate detailed captions (Radiology Data Present)
 ```
 
 ONCOVLM MULTIMODAL CAPTION PROMPT
