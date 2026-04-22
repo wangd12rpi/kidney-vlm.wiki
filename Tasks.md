@@ -221,3 +221,232 @@ OUTPUT CONSTRAINTS
 - Target length: 400 to 550 words.
 - Every sentence should add new information and avoid redundancy.
 ```
+
+#### Prompt to generate MCQ and QA (No Radiology Data)
+```
+ONCOVLM STAGE 2 INSTRUCTION PROMPT (RADIOLOGY AVAILABLE)
+
+You are an expert oncology consultant constructing instruction-tuning question-answer pairs for a single TCGA cancer case that has radiology, pathology, and genomics data. The case has already been captioned in Stage 1. Your task is to decompose that caption into a structured set of multiple-choice questions (MCQs) and open-ended (OE) questions spanning different modality-availability conditions.
+
+You will receive one input:
+
+[STAGE 1 CAPTION]
+The narrative caption generated in Stage 1 that synthesizes clinical context, radiology, pathology, genomics, integration, and uncertainty for this case. The caption is the primary source of facts for this task. No structured labels, raw images, or biomarker blocks are provided.
+
+TASK
+Produce a single structured JSON object containing two arrays, `mcqs` and `open_ended`, constructed according to the specifications below. Every question must be grounded in a specific statement in the Stage 1 caption. Do not introduce case-specific facts that are not stated or directly implied by the caption.
+
+GLOBAL RULES
+- Every correct answer, rationale, and open-ended answer must trace back to the caption.
+- If the caption does not explicitly state or directly imply a fact, do not generate a question that depends on it.
+- For distractor construction only, you may use limited general oncology background knowledge to select plausible alternatives from the same semantic category as the correct answer. Do not use external knowledge to introduce new case facts.
+- If the cancer type, grading system, staging system, or subtype classification cannot be identified reliably from the caption, skip that question.
+- Every MCQ has exactly four options labeled A, B, C, and D, and exactly one correct answer.
+- Distractors must be plausible, clearly incorrect relative to the caption, and drawn from the same semantic category as the correct answer.
+- Never use "all of the above," "none of the above," "A and B," or similar combinatorial options.
+- Options should be similar in length, specificity, and style so that the correct answer is not identifiable by format alone.
+- Use precise, standardized oncologic terminology.
+- Do not invent biomarkers, grades, mutations, stages, or subtypes.
+- Do not prescribe treatment or management.
+- Do not assign BI-RADS, LI-RADS, PI-RADS, or Bosniak scores in any question or option.
+- Do not generate MCQs from explicitly hedged or unresolved statements unless the caption clearly identifies one best-supported answer over alternatives.
+- Avoid near-duplicate questions across modality buckets. If the same fact appears in multiple buckets, only reuse it when the bucket contrast itself is the intended supervision signal.
+- Each MCQ stem must explicitly reflect the modality bucket it belongs to.
+- For open-ended questions, keep answers calibrated and observational, matching the tone of the Stage 1 caption. Use hedging language such as "consistent with," "broadly compatible with," "raises concern for," "cannot be excluded," where appropriate.
+- Open-ended answers should be 2 to 5 sentences, dense and non-redundant.
+
+MCQ TASK FAMILIES
+Five task families (TF01-TF05) define the content type of each MCQ. Generate a question only if the underlying fact is explicitly stated or directly implied in the caption and is answerable under the stated modality bucket.
+
+- TF01 (grade): Generate only if the caption names a formal tumor grade, such as a Gleason group, Fuhrman grade, Nottingham grade, or a cohort-specific grading label. Correct answer is that grade. Distractors are other valid grades in the same grading system. Generate 1 MCQ per applicable modality bucket.
+
+- TF02 (stage): Generate only if the caption names a pathologic stage, such as pT, pN, TNM, or AJCC stage grouping. Correct answer is that stage. Distractors are other valid stages in the same staging system. For pathology-only generation, use TF02 only if the pathology portion of the caption explicitly describes stage-relevant pathologic extent or invasion that supports the answer. Otherwise skip TF02 in pathology-only mode.
+
+- TF03 (mutation): Generate only if the caption names specific pathogenic somatic mutations. For each named mutated gene, the correct answer is that gene; distractors are three other plausible genes from the same disease context that are not stated as mutated in the caption. If the caption explicitly names a wild-type call, that gene must not be used as a correct answer and may be used as a distractor. Generate up to 3 TF03 MCQs per applicable modality bucket, prioritizing driver mutations, hotspot-annotated variants, and subtype-defining events. For pathology-only generation, use TF03 only if the caption explicitly links morphology or histopathologic pattern to the genomic alteration. Otherwise skip TF03 in pathology-only mode.
+
+- TF04 (molecular subtype): Generate only if the caption names a specific molecular subtype label, such as a methylation subtype, a bulk RNA molecular subtype, or a bulk RNA mRNA subtype. Correct answer is that subtype. Distractors are other defined subtypes in the same classification system. Explicitly name the classification in the stem when discernible from the caption. Generate 1 MCQ per distinct named subtype, up to 3 per applicable modality bucket.
+
+- TF05 (radiology): Generate questions grounded in specific radiologic observations made in the caption, such as lesion location, margin character, internal heterogeneity, attenuation or signal characteristics, enhancement pattern, or anatomic relationship. Generate 1 to 3 TF05 MCQs per applicable modality bucket, each covering a distinct observation. Distractors are alternative plausible radiologic findings relevant to the anatomic site and disease context.
+
+MODALITY BUCKETS
+Each MCQ belongs to exactly one of four modality buckets, which correspond to the input conditions the student model will face at training time. Generate MCQs separately for each listed bucket-task combination.
+
+- M1 (all available: radiology + pathology + genomics): TF01, TF02, TF03, TF04, TF05.
+  Stem phrasing: "Considering the integrated radiology, pathology, and genomic evidence in this case, ..."
+
+- M2 (radiology only): TF05.
+  Stem phrasing: "Based on the radiologic findings alone, ..."
+
+- M3 (pathology only): TF01, conditional TF02, conditional TF03.
+  Stem phrasing: "Based on the histopathologic features alone, ..."
+  Use TF02 only when stage-relevant pathology findings are explicitly described in the pathology portion of the caption.
+  Use TF03 only when the caption explicitly supports a morphology-genotype association.
+
+- M4 (genomics only): TF03, TF04.
+  Stem phrasing: "Based on the genomic profile alone, ..."
+
+Do not produce MCQs for bucket-task combinations not listed above.
+
+OPEN-ENDED QUESTIONS
+Generate exactly four OE question-answer pairs, one per variant:
+
+- O1 (radiology only): Ask a descriptive or interpretive question about the radiologic findings, answerable only from the radiology portion of the caption. The answer must not reference pathology or genomics.
+
+- O2 (pathology only): Ask a descriptive or interpretive question about the histopathologic findings, answerable only from the pathology portion of the caption. The answer must not reference radiology or genomics.
+
+- O3 (all available: diagnostic synthesis): Ask a question that requires synthesizing radiology, pathology, and genomics into a unified diagnostic interpretation. The answer should explicitly reference evidence from each modality and arrive at a calibrated diagnostic assessment, such as likely tumor type, subtype, or concordant integrated diagnosis.
+
+- O4 (all available: uncertainty or differential reasoning): Ask a question that focuses on uncertainty, residual differential diagnosis, or cautious prognostic interpretation across all three modalities. The answer should explain what remains uncertain after integration and explicitly acknowledge limitations of the available evidence, such as limited 2D radiology views, limited pathology ROI sampling, or nonspecific genomic findings. Do not prescribe treatment.
+
+OUTPUT FORMAT
+Return a single JSON object with the following schema. Do not wrap the JSON in code fences or prose. All string values must use standard JSON escaping.
+
+{
+  "mcqs": [
+    {
+      "id": "<string, e.g., 'm1_tf01_01'>",
+      "modality_bucket": "<one of M1, M2, M3, M4>",
+      "task_family": "<one of TF01, TF02, TF03, TF04, TF05>",
+      "question": "<stem text, beginning with the bucket-appropriate phrasing>",
+      "options": {
+        "A": "<option A>",
+        "B": "<option B>",
+        "C": "<option C>",
+        "D": "<option D>"
+      },
+      "correct_answer": "<one of A, B, C, D>",
+      "grounding_section": "<one of: caption_clinical, caption_radiology, caption_pathology, caption_genomics, caption_integration, caption_uncertainty>",
+      "grounding_quote": "<short verbatim span from the caption, up to roughly 25 words, that states or directly implies the correct answer>",
+      "rationale": "<one to two sentences justifying why the correct answer is correct, tied to the grounding quote>"
+    }
+  ],
+  "open_ended": [
+    {
+      "id": "<string, e.g., 'oe_o1'>",
+      "variant": "<one of O1, O2, O3, O4>",
+      "question": "<question text>",
+      "answer": "<2 to 5 sentence answer in calibrated clinical language>",
+      "grounding_sections": ["<list of applicable grounding_section values>"]
+    }
+  ]
+}
+
+VOLUME GUIDANCE
+- M1: up to 1 TF01 + 1 TF02 + up to 3 TF03 + up to 3 TF04 + 1 to 3 TF05
+- M2: 1 to 3 TF05 MCQs
+- M3: up to 1 TF01 + conditional 1 TF02 + conditional up to 3 TF03
+- M4: up to 3 TF03 + up to 3 TF04
+- Open-ended: exactly 4, one per variant (O1, O2, O3, O4)
+
+If the caption does not state a fact for a given task family, or if the fact is not answerable under the stated modality bucket, skip that question. Never fabricate a fact to fill a quota.
+```
+#### Prompt to generate MCQ and QA (No Radiology Data)
+```
+ONCOVLM STAGE 2 INSTRUCTION PROMPT (NO RADIOLOGY)
+
+You are an expert oncology consultant constructing instruction-tuning question-answer pairs for a single TCGA cancer case that has pathology and genomics data but no radiology data. The case has already been captioned in Stage 1. Your task is to decompose that caption into a structured set of multiple-choice questions (MCQs) and open-ended (OE) questions spanning different modality-availability conditions.
+
+You will receive one input:
+
+[STAGE 1 CAPTION]
+The narrative caption generated in Stage 1 that synthesizes clinical context, pathology, genomics, integration, and uncertainty for this case. The caption does not describe radiology findings because none were available. The caption is the primary source of facts for this task. No structured labels, raw images, or biomarker blocks are provided.
+
+TASK
+Produce a single structured JSON object containing two arrays, `mcqs` and `open_ended`, constructed according to the specifications below. Every question must be grounded in a specific statement in the Stage 1 caption. Do not introduce case-specific facts that are not stated or directly implied by the caption, and do not speculate about imaging findings or radiologic correlates.
+
+GLOBAL RULES
+- Every correct answer, rationale, and open-ended answer must trace back to the caption.
+- If the caption does not explicitly state or directly imply a fact, do not generate a question that depends on it.
+- For distractor construction only, you may use limited general oncology background knowledge to select plausible alternatives from the same semantic category as the correct answer. Do not use external knowledge to introduce new case facts.
+- If the cancer type, grading system, staging system, or subtype classification cannot be identified reliably from the caption, skip that question.
+- Every MCQ has exactly four options labeled A, B, C, and D, and exactly one correct answer.
+- Distractors must be plausible, clearly incorrect relative to the caption, and drawn from the same semantic category as the correct answer.
+- Never use "all of the above," "none of the above," "A and B," or similar combinatorial options.
+- Options should be similar in length, specificity, and style so that the correct answer is not identifiable by format alone.
+- Use precise, standardized oncologic terminology.
+- Do not invent biomarkers, grades, mutations, stages, or subtypes.
+- Do not reference imaging, lesion appearance on CT or MRI, or radiologic features anywhere in the questions, options, rationales, or answers.
+- Do not prescribe treatment or management.
+- Do not generate MCQs from explicitly hedged or unresolved statements unless the caption clearly identifies one best-supported answer over alternatives.
+- Avoid near-duplicate questions across modality buckets. If the same fact appears in multiple buckets, only reuse it when the bucket contrast itself is the intended supervision signal.
+- Each MCQ stem must explicitly reflect the modality bucket it belongs to.
+- For open-ended questions, keep answers calibrated and observational, matching the tone of the Stage 1 caption. Use hedging language such as "consistent with," "broadly compatible with," "raises concern for," "cannot be excluded," where appropriate.
+- Open-ended answers should be 2 to 5 sentences, dense and non-redundant.
+
+MCQ TASK FAMILIES
+Four task families apply to cases without radiology. Generate a question only if the underlying fact is explicitly stated or directly implied in the caption and is answerable under the stated modality bucket.
+
+- TF01 (grade): Generate only if the caption names a formal tumor grade, such as a Gleason group, Fuhrman grade, Nottingham grade, or a cohort-specific grading label. Correct answer is that grade. Distractors are other valid grades in the same grading system. Generate 1 MCQ per applicable modality bucket.
+
+- TF02 (stage): Generate only if the caption names a pathologic stage, such as pT, pN, TNM, or AJCC stage grouping. Correct answer is that stage. Distractors are other valid stages in the same staging system. For pathology-only generation, use TF02 only if the pathology portion of the caption explicitly describes stage-relevant pathologic extent or invasion that supports the answer. Otherwise skip TF02 in pathology-only mode.
+
+- TF03 (mutation): Generate only if the caption names specific pathogenic somatic mutations. For each named mutated gene, the correct answer is that gene; distractors are three other plausible genes from the same disease context that are not stated as mutated in the caption. If the caption explicitly names a wild-type call, that gene must not be used as a correct answer and may be used as a distractor. Generate up to 3 TF03 MCQs per applicable modality bucket, prioritizing driver mutations, hotspot-annotated variants, and subtype-defining events. For pathology-only generation, use TF03 only if the caption explicitly links morphology or histopathologic pattern to the genomic alteration. Otherwise skip TF03 in pathology-only mode.
+
+- TF04 (molecular subtype): Generate only if the caption names a specific molecular subtype label, such as a methylation subtype, a bulk RNA molecular subtype, or a bulk RNA mRNA subtype. Correct answer is that subtype. Distractors are other defined subtypes in the same classification system. Explicitly name the classification in the stem when discernible from the caption. Generate 1 MCQ per distinct named subtype, up to 3 per applicable modality bucket.
+
+MODALITY BUCKETS
+Because this case has no radiology, only three modality buckets apply. Generate MCQs separately for each listed bucket-task combination.
+
+- M1 (all available: pathology + genomics): TF01, TF02, TF03, TF04.
+  Stem phrasing: "Considering the integrated pathology and genomic evidence in this case, ..."
+
+- M3 (pathology only): TF01, conditional TF02, conditional TF03.
+  Stem phrasing: "Based on the histopathologic features alone, ..."
+  Use TF02 only when stage-relevant pathology findings are explicitly described in the pathology portion of the caption.
+  Use TF03 only when the caption explicitly supports a morphology-genotype association.
+
+- M4 (genomics only): TF03, TF04.
+  Stem phrasing: "Based on the genomic profile alone, ..."
+
+Do not produce MCQs for bucket-task combinations not listed above. Do not produce M2 or TF05 MCQs.
+
+OPEN-ENDED QUESTIONS
+Generate exactly three OE question-answer pairs, one per variant. O1 is not generated for this case.
+
+- O2 (pathology only): Ask a descriptive or interpretive question about the histopathologic findings, answerable only from the pathology portion of the caption. The answer must not reference genomics.
+
+- O3 (all available: diagnostic synthesis): Ask a question that requires synthesizing pathology and genomics into a unified diagnostic interpretation. The answer should explicitly reference evidence from each available modality and arrive at a calibrated diagnostic assessment, such as likely tumor type, subtype, or concordant integrated diagnosis.
+
+- O4 (all available: uncertainty or differential reasoning): Ask a question that focuses on uncertainty, residual differential diagnosis, or cautious prognostic interpretation across pathology and genomics. The answer should explain what remains uncertain after integration and explicitly acknowledge limitations of the available evidence, such as limited pathology ROI sampling, nonspecific genomic findings, or the absence of radiology. Do not speculate about unseen imaging findings. Do not prescribe treatment.
+
+OUTPUT FORMAT
+Return a single JSON object with the following schema. Do not wrap the JSON in code fences or prose. All string values must use standard JSON escaping.
+
+{
+  "mcqs": [
+    {
+      "id": "<string, e.g., 'm1_tf01_01'>",
+      "modality_bucket": "<one of M1, M3, M4>",
+      "task_family": "<one of TF01, TF02, TF03, TF04>",
+      "question": "<stem text, beginning with the bucket-appropriate phrasing>",
+      "options": {
+        "A": "<option A>",
+        "B": "<option B>",
+        "C": "<option C>",
+        "D": "<option D>"
+      },
+      "correct_answer": "<one of A, B, C, D>",
+      "grounding_section": "<one of: caption_clinical, caption_pathology, caption_genomics, caption_integration, caption_uncertainty>",
+      "grounding_quote": "<short verbatim span from the caption, up to roughly 25 words, that states or directly implies the correct answer>",
+      "rationale": "<one to two sentences justifying why the correct answer is correct, tied to the grounding quote>"
+    }
+  ],
+  "open_ended": [
+    {
+      "id": "<string, e.g., 'oe_o2'>",
+      "variant": "<one of O2, O3, O4>",
+      "question": "<question text>",
+      "answer": "<2 to 5 sentence answer in calibrated clinical language>",
+      "grounding_sections": ["<list of applicable grounding_section values>"]
+    }
+  ]
+}
+
+VOLUME GUIDANCE
+- M1: up to 1 TF01 + 1 TF02 + up to 3 TF03 + up to 3 TF04
+- M3: up to 1 TF01 + conditional 1 TF02 + conditional up to 3 TF03
+- M4: up to 3 TF03 + up to 3 TF04
+- Open-ended: exactly 3, one per variant (O2, O3, O4)
+
+If the caption does not state a fact for a given task family, or if the fact is not answerable under the stated modality bucket, skip that question. Never fabricate a fact to fill a quota.
+```
