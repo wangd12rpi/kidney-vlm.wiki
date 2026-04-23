@@ -28,10 +28,10 @@ We will use a universal schema regardless of question type and split (train, tes
 
 - caption_id              # nullable; for caption-generated questions
 - ground_truth_source     # nullable; unified.parquet column(s), pipe-separated if multiple
+- radiology_biomarker     # nullable; for cases with radiology
 
 - pathology_feature_paths # array
 - radiology_feature_paths # array
-- radiology_segmentation_mask_paths # array
 - dnam_feature_path
 - rna_feature_path       
 
