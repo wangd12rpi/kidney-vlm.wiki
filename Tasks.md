@@ -1,32 +1,23 @@
-## MCQ 
+## MCQ
 
-### Tasks families
+### Task families
 
-| ID   | Shorthand     | Ground Column(s)                                                                 | Count |
-|------|---------------|-----------------------------------------------------------------------------------|-------|
-| TF01 | grade         | `task_grade_label`                                                                | 1     |
-| TF02 | stage         | `task_stage_label`                                                                | 1     |
-| TF03 | mutation      | `mutation_<gene>`                                                                 | K     |
-| TF04 | mol_subtype   | `genomics_dna_methylation_subtype`, `genomics_rna_bulk_molecular_subtype`, `genomics_rna_bulk_subtype_mrna` | 1-3   |
-| TF05 | radiology     | TDB                   | 1-3   |
+| ID   | Shorthand        | Ground Column(s)        | Count |
+|------|------------------|-------------------------|-------|
+| TF01 | stage            | `task_stage_label`      | 1     |
+| TF02 | grade            | `task_grade_label`      | 1     |
+| TF03 | stage_component  | `ajcc_pathologic_t`     | 1     |
+| TF04 | stage_component  | `ajcc_pathologic_n`     | 1     |
+| TF05 | mutation         | `mutation_<gene>`       | K     |
 
 ### Modalities and tasks
 
-| ID | Name            | Task Families        | 
-|----|-----------------|----------------------|
-| M1 | all available   | TF01 TF02 TF03 TF04 TF05 | 
-| M2 | radiology only  | TF05                 | 
-| M3 | pathology only  | TF01 TF02 TF03       | 
-| M4 | genomics only   | TF03 TF04            | 
+| ID | Name              | Modalities              | Task Families        |
+|----|-------------------|-------------------------|----------------------|
+| M1 | pathology only    | Path                    | TF01 TF02 TF03 TF04  |
+| M2 | path + genomics   | Path + DNAm + RNA       | TF01 TF02 TF03 TF04 TF05 |
+| M3 | genomics only     | DNAm + RNA              | TF05                 |
 
-## Open ended
-
-| ID | Name            | 
-|----|-----------------|
-| O1 | radiology only   | 
-| O2 | pathology only  | 
-| O3 | all available  | 
-| O4 | all available   | 
 
 #### Prompt to generate detailed captions (No Radiology Data)
 ```
