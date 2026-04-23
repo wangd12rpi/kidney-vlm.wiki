@@ -1,6 +1,8 @@
-## MCQ
 
-### Task families
+
+## MCQ 
+
+###Task families
 
 | ID   | Shorthand        | Ground Column(s)        | Count |
 |------|------------------|-------------------------|-------|
@@ -18,15 +20,10 @@
 | M2 | path + genomics   | Path + DNAm + RNA       | TF01 TF02 TF03 TF04 TF05 |
 | M3 | genomics only     | DNAm + RNA              | TF05                 |
 
-| ID | Name            | Task Families        | 
-|----|-----------------|----------------------|
-| M1 | all available   | TF01 TF02 TF03 TF04 TF05 | 
-| M2 | radiology only  | TF05                 | 
-| M3 | pathology only  | TF01 TF02 TF03       | 
-| M4 | genomics only   | TF03 TF04            | 
+
 
 ## Open ended
-
+### Modalities
 | ID | Name            | 
 |----|-----------------|
 | O1 | radiology only   | 
