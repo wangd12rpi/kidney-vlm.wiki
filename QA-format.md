@@ -1,3 +1,5 @@
+We will use a universal schema regardless of question type and split (train, test or val)
+
 ### VQA format
 ```yaml
 - case_id
@@ -30,14 +32,11 @@
 - radiology_feature_path
 - dnam_feature_path
 - rna_feature_path
-```
 
-Test split will be the same except these additional columns
-```yaml
-- pathology_png_paths
-- pathology_roi_png_paths
-- radiology_png_paths
-- radiology_roi_png_paths
+# the following in for test split only 
+
+- pathology_roi_dir      # dir to the pathology ROI directory with multiple ROIs
+- radiology_roi_dir      # dir to the pathology ROI directory with multiple ROIs
 - dnam_text_summary
 - rna_text_summary
 ```
