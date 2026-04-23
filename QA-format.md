@@ -1,14 +1,31 @@
 ### VQA format
 ```yaml
-- case_id # the tcga barcode
+- case_id
+- cancer_type            # TCGA project name
 - question_id
-- split # it should be split by tcga case to prevent leakage from pretraining, the unified.parquet have a split colmun in it
-- project_id  # tcga project name like tcga-xxxx
-- question_type  # mcq or qa
-- task category # what task is it
-- modality_avail # what modalities is provided with the question 
+- base_question_id       # id based on semantic question (same base id for same question but different modality input)
+- split
+
+- question_type          # mcq | qa
+- generation_type        # from_ground_truth | from_caption
+- task_category          # mutation | stage | grade | subtype | caption_pathology | ...
+- task_evidence          # nullable for from_caption. example: mutation_tp53, task_stage_label, etc.
+
+- use_pathology
+- use_radiology
+- use_dnam
+- use_rna
+
 - question
+- option_a               # nullable for open-ended
+- option_b               # nullable for open-ended
+- option_c               # nullable for open-ended
+- option_d               # nullable for open-ended
 - answer
+
+- caption_id             # nullable; for caption-generated questions
+- ground_truth_source    # nullable; unified.parquet column(s), pipe-separated if multiple
+
 - pathology_feature_path
 - radiology_feature_path
 - dnam_feature_path
