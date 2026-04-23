@@ -222,7 +222,7 @@ OUTPUT CONSTRAINTS
 - Every sentence should add new information and avoid redundancy.
 ```
 
-#### Prompt to generate MCQ and QA (No Radiology Data)
+#### Prompt to generate MCQ and QA (With Radiology Data)
 ```
 ONCOVLM STAGE 2 INSTRUCTION PROMPT (RADIOLOGY AVAILABLE)
 
