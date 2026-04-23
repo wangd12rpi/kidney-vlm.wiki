@@ -11,7 +11,6 @@ We will use a universal schema regardless of question type and split (train, tes
 - question_type          # mcq | qa
 - generation_type        # from_ground_truth | from_caption
 - task_category          # mutation | stage | grade | subtype | caption_pathology | ...
-- task_evidence          # nullable for from_caption. example: mutation_tp53, task_stage_label, etc.
 
 - use_pathology
 - use_radiology
@@ -26,7 +25,7 @@ We will use a universal schema regardless of question type and split (train, tes
 - answer
 
 - caption_id             # nullable; for caption-generated questions
-- ground_truth_source    # nullable; unified.parquet column(s), pipe-separated if multiple
+- ground_truth_source    # nullable; for ground_truth-generated; unified.parquet column(s)
 
 - pathology_feature_path
 - radiology_feature_path
