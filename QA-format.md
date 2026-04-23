@@ -31,9 +31,10 @@ We will use a universal schema regardless of question type and split (train, tes
 
 - pathology_feature_paths # array
 - radiology_feature_paths # array
+- radiology_segmentation_mask_paths # array
 - dnam_feature_path
 - rna_feature_path       
-- radiology_segmentation_mask_path
+
 
 # populated for test rows, null otherwise
 - pathology_roi_png_dir   # dir containing multiple pathology ROI PNGs
