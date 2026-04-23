@@ -36,7 +36,7 @@ We will use a universal schema regardless of question type and split (train, tes
 # the following in for test split only 
 
 - pathology_roi_dir      # dir to the pathology ROI directory with multiple ROIs
-- radiology_roi_dir      # dir to the pathology ROI directory with multiple ROIs
+- radiology_view_dir     # dir to the pathology ROI directory with multiple ROIs
 - dnam_text_summary
 - rna_text_summary
 ```
