@@ -1,4 +1,19 @@
-We will use a universal schema regardless of question type and split (train, test or val)
+We will use a universal schema regardless of question type and split (train, test or val). But use 2 different files.
+
+- VQA questions are stored in two parquet files:
+  - `data/vqa/gt_mcq_questions.parquet`
+  - `data/vqa/caption_questions.parquet`
+
+- Both files use the exact same schema/columns.
+
+- The files are separated only by generation source:
+  - `gt_mcq_questions.parquet`: procedural MCQs from `unified.parquet` ground-truth columns.
+  - `caption_questions.parquet`: GPT questions from detailed captions; can be MCQ or open-ended QA.
+
+- Train/val/test are not separate files. They are all stored together and distinguished by the `split` column.
+
+- A merged file can be generated later, but these two files are the source artifacts.
+
 
 ### VQA format
 
