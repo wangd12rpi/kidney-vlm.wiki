@@ -48,6 +48,18 @@
 | O2 | pathology only  | 
 | O3 | all available  | 
 | O4 | all available   | 
+
+## Caption-derived open-ended questions
+
+### Modalities and tasks
+
+| ID  | Name                        | Modalities (visible in caption)  | Caption Source        |
+|-----|-----------------------------|----------------------------------|-----------------------|
+| CO1 | radiology description       | Rad                              | `caption_no_path.txt` |
+| CO2 | pathology description       | Path                             | `caption_no_rad.txt`  |
+| CO3 | cross-modal synthesis       | all available                    | `caption_rad.txt`     |
+| CO4 | concordance & uncertainty   | all available                    | `caption_rad.txt`     |
+
 #### Prompt to generate detailed captions (No Radiology Data)
 ```
 ONCOVLM MULTIMODAL CAPTION PROMPT
