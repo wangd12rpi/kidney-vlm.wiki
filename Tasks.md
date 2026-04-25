@@ -53,12 +53,12 @@
 
 ### Modalities and tasks
 
-| ID  | Name                        | Modalities (visible in caption)  | Caption Source        |
-|-----|-----------------------------|----------------------------------|-----------------------|
-| CO1 | radiology description       | Rad                              | `caption_no_path.txt` |
-| CO2 | pathology description       | Path                             | `caption_no_rad.txt`  |
-| CO3 | cross-modal synthesis       | all available                    | `caption_rad.txt`     |
-| CO4 | concordance & uncertainty   | all available                    | `caption_rad.txt`     |
+| ID  | Name                        | Modalities (visible in caption)  |
+|-----|-----------------------------|----------------------------------|
+| CO1 | radiology description       | Rad                              |
+| CO2 | pathology description       | Path                             |
+| CO3 | cross-modal synthesis       | all available                    | 
+| CO4 | concordance & uncertainty   | all available                    |
 
 #### Prompt to generate detailed captions (No Radiology Data)
 ```
