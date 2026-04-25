@@ -40,16 +40,6 @@
 | CM2 | path + genomics   | Path + DNAm + RNA                | `caption_no_rad.txt`   | CF01 CF03 CF04 CF05      |
 | CM3 | rad + genomics    | Rad + DNAm + RNA                 | `caption_no_path.txt`  | CF01 CF02 CF04 CF05      |
 
-### Design notes
-
-**On CF01 (integrated_dx):** Distinct from TF01 (stage). CF01 tests the integrated subtype/diagnostic interpretation that emerges from cross-modal synthesis — e.g., "Which subtype is most consistent with the integrated radiologic, histologic, and molecular profile?" — not the administrative stage label.
-
-**On CF03 vs TF02:** CF03 targets the *dominant descriptive histopathologic feature* (architecture, growth pattern, cytologic descriptor), not formal grade. This preserves the M3-hallucination guard already established — captions for non-graded cohorts deliberately avoid grade assignment, but they always describe morphology when pathology is present.
-
-**On CF05:** The three caption prompts all require an explicit concordance verdict from a fixed answer space (`concordant with stage` / `partially discordant` / `more informative than stage alone`), which makes it natively MCQ-shaped with stable distractors.
-
-**On CF04 vs TF05:** No overlap. TF05 asks discrete per-gene mutation status (`PTEN: mutated/wild-type`); CF04 asks pathway- or subtype-level interpretation grounded in the caption's genomics narrative (`Which pathway is most prominently altered?`, `The molecular profile is most consistent with which subtype?`). CF04 distractors come from cohort-relevant pathway alternatives, not from the panel gene list.
-
 ## Open ended
 ### Modalities
 | ID | Name            | 
