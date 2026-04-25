@@ -34,11 +34,11 @@
 
 ### Modalities and tasks
 
-| ID  | Name              | Modalities (visible in caption)  | Caption Source     | Task Families            |
-|-----|-------------------|----------------------------------|--------------------|--------------------------|
-| CM1 | full multimodal   | Rad + Path + DNAm + RNA          | `caption_rad.txt`     | CF01 CF02 CF03 CF04 CF05 |
-| CM2 | path + genomics   | Path + DNAm + RNA                | `caption_no_rad.txt`   | CF01 CF03 CF04 CF05      |
-| CM3 | rad + genomics    | Rad + DNAm + RNA                 | `caption_no_path.txt`  | CF01 CF02 CF04 CF05      |
+| ID  | Name              | Modalities (visible in caption)  | Task Families            |
+|-----|-------------------|----------------------------------|--------------------------|
+| CM1 | full multimodal   | Rad + Path + DNAm + RNA          | CF01 CF02 CF03 CF04 CF05 |
+| CM2 | path + genomics   | Path + DNAm + RNA                | CF01 CF03 CF04 CF05      |
+| CM3 | rad + genomics    | Rad + DNAm + RNA                 | CF01 CF02 CF04 CF05      |
 
 ## Open ended
 ### Modalities
