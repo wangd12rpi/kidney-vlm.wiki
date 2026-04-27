@@ -61,7 +61,7 @@ We will use a universal schema regardless of question type and split (train, tes
 
 ### Caption Format
 
-```
+```yaml
 - case_id       
 - project_id               # TCGA project name, e.g. TCGA-LUAD
 - question_id        
