@@ -65,15 +65,19 @@ We will use a universal schema regardless of question type and split (train, tes
 - case_id       
 - project_id               # TCGA project name, e.g. TCGA-LUAD
 - question_id        
-- question_type            
+- question_type
+            
 - use_pathology            
 - use_radiology            
 - use_dnam            
-- use_rna            
-- caption            
+- use_rna
+            
+- caption           
+ 
 - radiology_imagepaths        
 - radiology_biomarker        
-- pathology_imagepaths        
+- pathology_imagepaths
+        
 - pathology_feature_paths     
 - radiology_feature_paths     
 - dnam_feature_path        
