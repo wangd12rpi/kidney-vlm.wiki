@@ -28,6 +28,7 @@ We will use a universal schema regardless of question type and split (train, tes
 - generation_type         # from_ground_truth | from_caption
 - task_category           # mutation | stage | grade | subtype | caption_pathology | ...
 - task_id                 # mutation_tp53 | pathologic_stage | pathology_description | ...
+- modality_combination_name # all_available | path_only | radiology_only
 
 - use_pathology
 - use_radiology
