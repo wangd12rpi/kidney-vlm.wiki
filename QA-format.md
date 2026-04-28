@@ -71,7 +71,7 @@ rna_text_summary: string                # test fallback text; empty otherwise
 
 ```yaml
 - case_id       
-- project_id               # TCGA project name, e.g. TCGA-LUAD
+- project_id                            # TCGA project name, e.g. TCGA-LUAD
 - question_id        
 - question_type
             
