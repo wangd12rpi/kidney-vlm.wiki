@@ -1,4 +1,7 @@
-## Gemma problem
+## Gemma using our projector but no finetune problem
+### Problem
+1. the MCQ from caption results accuracy and F1 are all 0. 
+2. the open-ended question response quality is very bad upon inspection. Full of filler words no actual information. 
 
 I think I figured out why Gemma is behaving this way. The problem is actually 2 separate problem from the projectors. I tested the projectors separately using the generic question (like "what is this")  and see the output if the model output makes sense. 
 
