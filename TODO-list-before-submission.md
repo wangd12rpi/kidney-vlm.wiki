@@ -1,42 +1,22 @@
-## Gemma projector big problem
-
-### Testing the projector one by one to see which one is bad
-
-#### Radiogoly
+## Gemma problem
+Gemma problem is actually 2 separate problem from the projectors. I tested the projectors separately using the generic question method and see the output. 
+1. The radiology projector is completely broken. Causing the output to be random characters that make no sense as long as radiology projected tokens are present. 
+2. The 3 other projector also doesn't work effectively during inference during testing when the order change. 
+When we train the projector the order is 
+```xml
+[projected tokens] + question + answer ...
 ```
-Modality: radiology
-Model: google/gemma-4-E4B-it
-Checkpoint: /media/volume/patho_meth/kidney-vlm/outputs/projectors/gemma_4_e4b_it/radiology/best.ckpt
-Prompt: what is this?
-Max feature tokens per ref: 32
-Split filter: test
-Samples: 5
-Sample 1: tcga-c4247a188d493a51
-TCGA project: TCGA-BLCA
-Response:
-This
-
-Sample 2: tcga-e9a01a40f666d939
-TCGA project: TCGA-OV
-Response:
-This is a **square, black, solid, filled-in, black, solid, filled, black, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled, filled,
-
-Sample 3: tcga-1cb2e03113022aa5
-TCGA project: TCGA-OV
-Response:
-Please provide the image or text you are referring to! I need something to tell you what it is. 😊are you looking for a description, a definition, or something else?thought
-Please provide the image or text you are referring to.ooooooooooooooooooooo
-
-Sample 4: tcga-2ab43f8f6f4a4518
-TCGA project: TCGA-KIRC
-Response:
-This is a this.thought
-thought
-I is.音渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉渉
-
-Sample 5: tcga-4138aebd3b631f75
-TCGA project: TCGA-KIRC
-Response:
-ThisEachEachEach-Each-Each-Each----------------------------------------
+When we do vlm finetune and inference the order is 
+```xml
+<pathology_features>
+[projected tokens]
+</pathology_features>
+<radiology_features>
+[projected tokens]
+</radiology_features>
+...
+question + answer ...
 ```
+This order change does not effect Qwen but it make the Gemma projector useless after this order change. 
 
+Since we only have 6 days left. I think we might have to drop Gemma for now. 
