@@ -1,5 +1,7 @@
-## Gemma using our projector but no finetune problem
+## Gemma result problem
+
 ### Problem
+The result for Gemma (using our projectors, but no fine-tuning) is very bad
 1. the MCQ from caption results accuracy and F1 are all 0. 
 2. the open-ended question response quality is very bad upon inspection. Full of filler words no actual information. 
 
