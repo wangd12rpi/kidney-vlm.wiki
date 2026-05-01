@@ -1,12 +1,12 @@
 ## Gemma problem
 Gemma problem is actually 2 separate problem from the projectors. I tested the projectors separately using the generic question method and see the output. 
 1. The radiology projector is completely broken. Causing the output to be random characters that make no sense as long as radiology projected tokens are present. 
-2. The 3 other projector also doesn't work effectively during inference during testing when the order change. 
+2. The 3 projector are not broken but unusable due to the different method/order the tokens are placed (this change does not affect qwen). Wen using the projector training order they perform as expected. But using the order that is used in finetune and evaluation on VQA it breaks the projector. specifically
 When we train the projector the order is 
 ```xml
 [projected tokens] + question + answer ...
 ```
-When we do vlm finetune and inference the order is 
+When we do vlm finetune and evalutaion the order is 
 ```xml
 <pathology_features>
 [projected tokens]
