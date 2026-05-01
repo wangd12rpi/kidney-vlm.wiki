@@ -1,7 +1,7 @@
 ## Gemma problem
 Gemma problem is actually 2 separate problem from the projectors. I tested the projectors separately using the generic question method and see the output. 
 ### 1
-The radiology projector is completely broken. Causing the output to be random characters that make no sense as long as radiology projected tokens are present. 
+The radiology projector is completely broken. Causing the output to be random characters that make no sense as long as radiology projected tokens are present. This is why the MCQ from caption is all 0 since all of them include radiology. But MCQ from GT the result are not 0 because only a small part contain radiology. 
 ### 2
 The 3 other projector are not broken but unusable due to the different method/order the tokens are placed (this change does not affect qwen). Wen using the projector training order they perform as expected. But using the order that is used in finetune and evaluation on VQA it breaks the projector. specifically
 When we train the projector the order is 
