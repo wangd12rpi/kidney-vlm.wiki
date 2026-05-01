@@ -23,5 +23,4 @@ question + answer ...
 ```
 This order change does not effect Qwen but it make the Gemma projector useless after this order change. 
 
----
 Since we only have 6 days left. I think we might have to drop Gemma for now. 
